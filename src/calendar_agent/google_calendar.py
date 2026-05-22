@@ -85,9 +85,6 @@ class GoogleCalendarWriter:
             if not page_token:
                 break
 
-        if calendar_name == "Curtis Chang":
-            return "primary"
-
         names = ", ".join(sorted(visible_names)) or "none"
         raise RuntimeError(
             f"Could not find a Google Calendar named {calendar_name!r}. Visible calendars: {names}"

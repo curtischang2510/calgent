@@ -42,7 +42,7 @@ The project is also intended as practice for harness engineering: designing the 
 - Color mapping should be centralized so it can be adjusted without changing parsing logic.
 - Use a 1-hour default duration when the user gives a start time but no end time or duration.
 - Use the user's system timezone by default, while supporting explicit timezone phrases such as "London time".
-- Use `Curtis Chang` as the default calendar unless the user specifies another calendar.
+- Use Google Calendar's `primary` calendar by default unless the user specifies another calendar.
 - Model-based importance inference is acceptable for the first version.
 
 ## Suggested Initial Files

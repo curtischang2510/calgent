@@ -73,9 +73,9 @@ Edit `.env` and set:
 
 ```bash
 GEMINI_API_KEY=your_gemini_api_key
-CALENDAR_AGENT_MODEL=gemini-2.5-flash-lite
-CALENDAR_AGENT_FALLBACK_MODELS=gemini-2.0-flash-lite,gemini-2.0-flash
-CALENDAR_AGENT_GEMINI_TIMEOUT_SECONDS=30
+CALGENT_MODEL=gemini-2.5-flash-lite
+CALGENT_FALLBACK_MODELS=gemini-2.0-flash-lite,gemini-2.0-flash
+CALGENT_GEMINI_TIMEOUT_SECONDS=30
 ```
 
 Check that the key is present and formatted correctly:
@@ -106,10 +106,10 @@ The first real calendar write opens a browser OAuth flow and creates `token.json
 Optional calendar target:
 
 ```bash
-CALENDAR_AGENT_CALENDAR_NAME=primary
+CALGENT_CALENDAR_NAME=primary
 ```
 
-By default, Calgent tries `Curtis Chang` for this project and falls back to Google Calendar's `primary` calendar if that exact calendar name is not found.
+By default, Calgent writes to Google Calendar's `primary` calendar unless `CALGENT_CALENDAR_NAME` is set.
 
 ## Usage
 

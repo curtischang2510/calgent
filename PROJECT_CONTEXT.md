@@ -15,7 +15,7 @@ Expected behavior:
 ```text
 Created: Lunch with Sam
 When: Friday, [resolved date], 12:30 PM
-Calendar: Curtis Chang
+Calendar: primary
 ```
 
 ## Why This Project Exists
@@ -157,7 +157,7 @@ Initial examples:
 
 ## Calendar Defaults
 
-- Default calendar: `Curtis Chang`
+- Default calendar: `primary`
 - Confirmation: only ask for confirmation when there is an anomaly or meaningful uncertainty, such as an event that appears to be in the past.
 - Clarification questions can be yes/no or open-ended depending on what information is missing.
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CALENDAR_NAME = "Curtis Chang"
+DEFAULT_CALENDAR_NAME = "primary"
 DEFAULT_DURATION_MINUTES = 60
 DEFAULT_MODEL = "gemini-2.5-flash-lite"
 DEFAULT_FALLBACK_MODELS = ("gemini-2.0-flash-lite", "gemini-2.0-flash")
@@ -26,14 +26,17 @@ class AppConfig:
 
 def load_config() -> AppConfig:
     return AppConfig(
-        calendar_name=os.environ.get("CALENDAR_AGENT_CALENDAR_NAME", DEFAULT_CALENDAR_NAME),
-        model=os.environ.get("CALENDAR_AGENT_MODEL", DEFAULT_MODEL),
-        fallback_models=_env_list("CALENDAR_AGENT_FALLBACK_MODELS", DEFAULT_FALLBACK_MODELS),
+        calendar_name=os.environ.get("CALGENT_CALENDAR_NAME", DEFAULT_CALENDAR_NAME),
+        model=_env_str("CALGENT_MODEL", DEFAULT_MODEL),
+        fallback_models=_env_list("CALGENT_FALLBACK_MODELS", DEFAULT_FALLBACK_MODELS),
         gemini_timeout_seconds=_env_float(
-            "CALENDAR_AGENT_GEMINI_TIMEOUT_SECONDS",
-            DEFAULT_GEMINI_TIMEOUT_SECONDS,
+            "CALGENT_GEMINI_TIMEOUT_SECONDS", DEFAULT_GEMINI_TIMEOUT_SECONDS
         ),
     )
+
+
+def _env_str(name: str, default: str) -> str:
+    return os.environ.get(name) or default
 
 
 def _env_float(name: str, default: float) -> float:

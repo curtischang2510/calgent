@@ -1,4 +1,4 @@
-"""Calendar Agent package."""
+"""Calgent package."""
 
 __all__ = ["__version__"]
 
