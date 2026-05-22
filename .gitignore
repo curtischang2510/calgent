@@ -1,0 +1,13 @@
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local credentials and OAuth tokens.
+.env
+credentials.json
+token.json
